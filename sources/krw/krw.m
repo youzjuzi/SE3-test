@@ -114,7 +114,7 @@ static const NSUInteger kMaxWriteValueLowOffsets[3] = {
     0x6aa8, 0x5cc8, 0x4ca0,
 };
 
-#if HOST_VM_INFO64_COUNT != 0x68
+#if !defined(__IPHONE_27_0)
 // Cloud runners using pre-iOS 27 SDK headers (e.g. iPhoneOS 26.5 SDK) still
 // declare the 0xf8-byte vm_statistics64 struct (count 0x3e), whereas iOS 27.0+
 // (24A446 / 24B156) uses a 0x1a0-byte HOST_VM_INFO64 record (count 0x68).
