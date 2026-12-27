@@ -144,6 +144,8 @@ stops returning pages.
 - [darksword-kexploit-fun](https://github.com/wh1te4ever/darksword-kexploit-fun)
   by wh1te4ever.
 - [Dopamine](https://github.com/opa334/Dopamine) by opa334.
+- [OffsetFinder2](https://github.com/c22dev/OffsetFinder2) by c22dev for the
+  generated H14 s5 ANE carriers and target-profile geometry derivation.
 - [libkrw](https://github.com/Siguza/libkrw) by Siguza.
 
 ## License

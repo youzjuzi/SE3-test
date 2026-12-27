@@ -2498,9 +2498,12 @@ static void KSLideLogToContext(void *opaque, const char *message) {
         _profile->zeroMapCount == 1 && !result.exceptionRaised &&
         result.loaded && result.programHandle != 0 &&
         result.numInputs == 8 && result.numOutputs == 1 && !result.loadError;
-    // The generic zero graph is 26 inputs on H14 and completes with a live
-    // program handle, exactly as the native 8-input H12 graph does on H12.
-    BOOL h14Completed = CompletedH14Load(_profile, result, 26, 1);
+    // The native s5 zero graph has 10 inputs on H14 and completes with a live
+    // program handle, like the native 8-input H12 graph. Keep the previous
+    // generic 26-input shape admissible as well while the exact-build carrier
+    // can be swapped without changing this completion gate.
+    BOOL h14Completed = CompletedH14Load(_profile, result, 10, 1) ||
+        CompletedH14Load(_profile, result, 26, 1);
     if (!h12Completed && !h14Completed &&
         ![self expectedFailResult:result op:@"zero64" error:error]) return NO;
     if (loadResult) *loadResult = result;

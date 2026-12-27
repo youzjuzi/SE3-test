@@ -19,35 +19,102 @@
   "ane_interface": "com.apple.driver.AppleH11ANEInterface",
   "build": "24A446",
   "evidence": {
-    "ane_interface_uuid": "0ac2317438d3323a8b558cf7af12d411",
-    "ane_type": 112,
-    "ane_type_hex": "0x70",
-    "bulk_fixup_base": "0xfffffff007004000",
-    "device_tree_board": "d49ap",
-    "graphics_data_base": "0xfffffff00af4fdd8",
-    "graphics_data_size": "0x1ca48",
-    "host_stats_lock": "0xfffffff00adc2648",
+    "ane_planar_consumer": "0xfffffff008983a00",
+    "ane_planar_helper": "0xfffffff00899ad70",
+    "ane_planar_immediate_caller": "0xfffffff0089998ec",
+    "ane_planar_immediate_stack_frame_size": "0x2b0",
+    "ane_planar_result_planes": [
+      237,
+      238
+    ],
+    "ane_read_envelope_link_offset": "0x2718",
+    "ane_read_post_object_link_offset": "0x2710",
+    "capabilities": "0xfef",
+    "exact_bind_vector_offset": "0x160",
     "host_stats_signature": "0xfffffff00a238a48",
     "host_stats_variant": "umull",
     "hwx_cpu_subtype": 5,
-    "hwx_cpu_subtype_arch": "h14",
-    "kernel_bss_end": "0xfffffff00ae01f38",
-    "kernel_data_end": "0xfffffff00ae04000",
-    "kernel_data_tail_padding": "0x20c8",
-    "read_sink_planes": [
-      235,
-      236
+    "socket_carrier": {
+      "fd_ofiles": "0x28",
+      "filedesc_fd_cdir": "0x48",
+      "filedesc_fd_ofiles": "0x28",
+      "fileglob_fg_data": "0x38",
+      "fileglob_fg_flag": "0x10",
+      "fileglob_socket": "0x38",
+      "fileproc_fp_glob": "0x10",
+      "mbuf_m_data": "0x10",
+      "mbuf_m_ext_arg": "0x38",
+      "mbuf_m_ext_buf": "0x20",
+      "mbuf_m_ext_free": "0x28",
+      "mbuf_m_ext_refflags": "0x40",
+      "mbuf_m_ext_size": "0x30",
+      "mbuf_m_flags": "0x1e",
+      "mbuf_m_len": "0x18",
+      "mbuf_m_next": "0x0",
+      "mbuf_m_nextpkt": "0x8",
+      "mbuf_m_type": "0x1c",
+      "pmap_root_tte": "0x0",
+      "pmap_root_ttep": "0x8",
+      "proc_p_fd": "0xd0",
+      "proc_p_fd_ofiles": "0xf8",
+      "ptov_count_pointer": "0xfffffff007c6f530",
+      "ptov_enabled": "0xfffffff007c6f528",
+      "ptov_table_pointer": "0xfffffff007c6f538",
+      "socket_aperture_count_pointer": "0xfffffff007c6f530",
+      "socket_aperture_table_pointer": "0xfffffff007c6f538",
+      "socket_debug": "0xfffffff00adbc3b8",
+      "socket_pid_hash_descriptor": "0xfffffff00adfc1f8",
+      "socket_rcv_flags": "0xf0",
+      "socket_rcv_queue": "0x70",
+      "socket_rcv_tail": "0x90",
+      "socket_sb_cc": "0x70",
+      "socket_sb_ctl": "0x80",
+      "socket_sb_flags": "0xf0",
+      "socket_sb_hiwat": "0x74",
+      "socket_sb_idealsize": "0xf4",
+      "socket_sb_lastrecord": "0x98",
+      "socket_sb_lowat": "0x84",
+      "socket_sb_mb": "0x88",
+      "socket_sb_mbcnt": "0x78",
+      "socket_sb_mbmax": "0x7c",
+      "socket_sb_mbtail": "0x90",
+      "socket_sb_so": "0xa0",
+      "socket_so_rcv": "0x70"
+    },
+    "source": "data/offsets.db",
+    "templates": [
+      {
+        "name": "read_s5_template",
+        "sha256": "ef3ebb89ef0c1b8b6cbd6abbe72ec41566f9999e97697b9d76639006173b27c5",
+        "size": 65536
+      },
+      {
+        "name": "write_max_template",
+        "sha256": "e42142a4703dc6f575eda8ce3b3044a77a4b35b51b22a731455c3585d188e280",
+        "size": 81920
+      },
+      {
+        "name": "write_exact6_template",
+        "sha256": "8c176a4379c7c7ad30558ba5452c3f1f573f7b3bb430ddff48ae14a08cc8b636",
+        "size": 81920
+      },
+      {
+        "name": "zero_s5_template",
+        "sha256": "6b0c943a9b5549ab0fc09b2e74ced549f70cb5cbee89050a6475ea4dada0c8fc",
+        "size": 65536
+      }
     ],
-    "scratch_derivation": "traceRingCounter - 0x3000 inside IOMobileGraphicsFamily.__DATA (matches ipad16,1-24B156 and iphone19,4-24C65); activates resetTraceCounter in krw.m",
-    "soc_generation": "H14",
-    "text_exec_logic_diffs_vs_iphone12_8_24a446": 0,
-    "trace_counter_offset": "0x1ca28",
-    "trace_ring_offset": "0x4a28",
-    "write_sink_planes": [
-      91,
-      92
-    ]
+    "write_max_sink_planes": [
+      93,
+      94
+    ],
+    "zero_map_count": 1
   },
+  "firmware": {
+    "ipsw_url": "https://updates.cdn-apple.com/2026FallFCS/9c45896c-4c75-4721-9342-82c383f1eaee/iPhone14,6_27.0.1_24A446_Restore.ipsw"
+  },
+  "generated_at": "2026-12-27T09:06:16Z",
+  "generated_from": "data/offsets.db",
   "kernel_sha256": "786677a1a0b88923ecb509052f84ead50771cb6c653c59ebccc2562cf2409e71",
   "machine": "iPhone14,6",
   "runtime_validated": false,
@@ -55,8 +122,8 @@
   "status": "candidate",
   "templates": [
     {
-      "name": "read_template",
-      "sha256": "40105d616b233d7cc629b5ab58f213d419ae00c2840d3d5771ce337b08cb1e24",
+      "name": "read_s5_template",
+      "sha256": "ef3ebb89ef0c1b8b6cbd6abbe72ec41566f9999e97697b9d76639006173b27c5",
       "size": 65536
     },
     {
@@ -70,8 +137,8 @@
       "size": 81920
     },
     {
-      "name": "zero_template",
-      "sha256": "2b75edc7f48c90260ede274c2934d835d4e3f9b918fd11e82a9aca9c5af44d63",
+      "name": "zero_s5_template",
+      "sha256": "6b0c943a9b5549ab0fc09b2e74ced549f70cb5cbee89050a6475ea4dada0c8fc",
       "size": 65536
     }
   ],

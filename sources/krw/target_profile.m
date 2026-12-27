@@ -533,7 +533,11 @@ static const KRWTargetProfile kProfiles[] = {
         // 0x70 (112) maps to ANECPUSubType 5 ("h14"). Kernel __DATA tail padding
         // is only 0x20c8 (< 0x3000), so scratchBase sits at traceRingCounter -
         // 0x3000 inside IOMobileGraphicsFamily.__DATA (activating
-        // resetTraceCounter in krw.m, matching ipad16,1-24B156).
+        // resetTraceCounter in krw.m, matching ipad16,1-24B156). The 24A446
+        // kext geometry uses read planes 237/238, write planes 93/94 and the
+        // 0x2710 post-object link; H14 needs the generated s5 read/zero
+        // carriers (OffsetFinder2), while write/exact remain subtype-7
+        // templates retargeted.
         .identifier = "iphone14,6-24A446",
         .machine = "iPhone14,6",
         .build = "24A446",
@@ -567,29 +571,29 @@ static const KRWTargetProfile kProfiles[] = {
         .bulkReadAckDataBase = 0xfffffff00adc27f0ULL,
         .bulkReadAckFlavor = 5,
         .bulkReadAckCount = 12,
-        .readPostObjectLinkOffset = 0,
-        .readSinkLowPlane = 235,
-        .readSinkHighPlane = 236,
+        .readPostObjectLinkOffset = 0x2710,
+        .readSinkLowPlane = 237,
+        .readSinkHighPlane = 238,
         .hwxCPUSubtype = 5,
-        .readTemplate = "read_template",
+        .readTemplate = "read_s5_template",
         .readTemplateSize = 65536,
         .readTemplateSHA256 =
-            "40105d616b233d7cc629b5ab58f213d419ae00c2840d3d5771ce337b08cb1e24",
+            "ef3ebb89ef0c1b8b6cbd6abbe72ec41566f9999e97697b9d76639006173b27c5",
         .writeTemplate = "write_max_template",
         .writeTemplateSize = 81920,
         .writeTemplateSHA256 =
             "e42142a4703dc6f575eda8ce3b3044a77a4b35b51b22a731455c3585d188e280",
-        .writeLowPlane = 91,
-        .writeHighPlane = 92,
+        .writeLowPlane = 93,
+        .writeHighPlane = 94,
         .exactBindVectorOffset = 0x160,
         .exactWriteTemplate = "write_exact6_template",
         .exactWriteTemplateSize = 81920,
         .exactWriteTemplateSHA256 =
             "8c176a4379c7c7ad30558ba5452c3f1f573f7b3bb430ddff48ae14a08cc8b636",
-        .zeroTemplate = "zero_template",
+        .zeroTemplate = "zero_s5_template",
         .zeroTemplateSize = 65536,
         .zeroTemplateSHA256 =
-            "2b75edc7f48c90260ede274c2934d835d4e3f9b918fd11e82a9aca9c5af44d63",
+            "6b0c943a9b5549ab0fc09b2e74ced549f70cb5cbee89050a6475ea4dada0c8fc",
         .zeroMapCount = 1,
     },
 };
