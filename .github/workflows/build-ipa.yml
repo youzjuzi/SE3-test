@@ -1,0 +1,126 @@
+name: Build Terminus & Demo IPA (SE3 24A446)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Run static integrity audits
+        run: |
+          python3 tests/audit_static.py
+          python3 demo/tests/audit_static.py
+
+      - name: Select latest Xcode and inspect SDK
+        run: |
+          LATEST_XCODE=$(ls -d /Applications/Xcode*.app | sort -V | tail -n 1)
+          echo "Selecting Xcode: ${LATEST_XCODE}"
+          sudo xcode-select -s "${LATEST_XCODE}"
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-version
+          xcrun --sdk iphoneos --show-sdk-path
+
+      - name: Build Terminus-arm64.ipa (Primary for Apple ID Sideloading)
+        run: |
+          set -euo pipefail
+          xcodebuild \
+            -project Terminus.xcodeproj \
+            -target Terminus \
+            -configuration Release \
+            -sdk iphoneos \
+            SYMROOT="${PWD}/build-arm64" \
+            ARCHS=arm64 \
+            ONLY_ACTIVE_ARCH=NO \
+            IPHONEOS_DEPLOYMENT_TARGET=18.0 \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            AD_HOC_CODE_SIGNING_ALLOWED=YES \
+            clean build
+          rm -rf Payload
+          mkdir -p Payload
+          APP_PATH=$(find "${PWD}/build-arm64/Release-iphoneos" -maxdepth 1 -name "*.app" | head -n 1)
+          file "${APP_PATH}/Terminus"
+          cp -R "${APP_PATH}" Payload/
+          zip -qry Terminus-arm64.ipa Payload
+
+      - name: Build Terminus-arm64e.ipa (Secondary arm64e Slice)
+        run: |
+          set -euo pipefail
+          xcodebuild \
+            -project Terminus.xcodeproj \
+            -target Terminus \
+            -configuration Release \
+            -sdk iphoneos \
+            SYMROOT="${PWD}/build-arm64e" \
+            ARCHS=arm64e \
+            ONLY_ACTIVE_ARCH=NO \
+            IPHONEOS_DEPLOYMENT_TARGET=18.0 \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            AD_HOC_CODE_SIGNING_ALLOWED=YES \
+            clean build
+          rm -rf Payload
+          mkdir -p Payload
+          APP_PATH=$(find "${PWD}/build-arm64e/Release-iphoneos" -maxdepth 1 -name "*.app" | head -n 1)
+          file "${APP_PATH}/Terminus"
+          cp -R "${APP_PATH}" Payload/
+          zip -qry Terminus-arm64e.ipa Payload
+
+      - name: Build Terminus-Demo-arm64.ipa
+        run: |
+          set -euo pipefail
+          xcodebuild \
+            -project demo/Demo.xcodeproj \
+            -target Demo \
+            -configuration Release \
+            -sdk iphoneos \
+            SYMROOT="${PWD}/build-demo-arm64" \
+            ARCHS=arm64 \
+            ONLY_ACTIVE_ARCH=NO \
+            IPHONEOS_DEPLOYMENT_TARGET=18.0 \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            AD_HOC_CODE_SIGNING_ALLOWED=YES \
+            clean build
+          rm -rf Payload
+          mkdir -p Payload
+          APP_PATH=$(find "${PWD}/build-demo-arm64/Release-iphoneos" -maxdepth 1 -name "*.app" | head -n 1)
+          file "${APP_PATH}/Demo"
+          cp -R "${APP_PATH}" Payload/
+          zip -qry Terminus-Demo-arm64.ipa Payload
+          ls -lh Terminus-arm64.ipa Terminus-arm64e.ipa Terminus-Demo-arm64.ipa
+
+      - name: Upload workflow artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: terminus-se3-24a446-ipas
+          path: |
+            Terminus-arm64.ipa
+            Terminus-arm64e.ipa
+            Terminus-Demo-arm64.ipa
+
+      - name: Publish GitHub Release with direct IPA links
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="se3-24a446-latest"
+          if gh release view "${TAG}" >/dev/null 2>&1; then
+            gh release upload "${TAG}" Terminus-arm64.ipa Terminus-arm64e.ipa Terminus-Demo-arm64.ipa --clobber
+          else
+            gh release create "${TAG}" \
+              Terminus-arm64.ipa Terminus-arm64e.ipa Terminus-Demo-arm64.ipa \
+              --title "Terminus iPhone SE 3 (iPhone14,6 - 24A446) Unsigned IPAs" \
+              --notes "Unsigned IPA builds for iPhone14,6 (iOS 27.0.1 / 24A446). Use Terminus-arm64.ipa for standard Apple ID sideloading (Sideloadly / AltStore / SideStore)."
+          fi
