@@ -566,6 +566,22 @@ static BOOL UsesH12NativeReadCarrier(const KRWTargetProfile *profile) {
         strcmp(profile->readTemplate, "read_h12_template") == 0;
 }
 
+// A15/H14 on 24A446 shares AppleH11ANEInterface with the H12 targets but
+// admits the generic HWX carriers after their subtype is rewritten to 5.
+// Those loads return a live program handle instead of the pinned post-store
+// rejection. Pin each carrier's exact shape so an unexpected completion is
+// not mistaken for the verified parser path.
+static BOOL CompletedH14Load(const KRWTargetProfile *profile,
+                             KRWModelLoadResult *result,
+                             uint32_t inputs,
+                             uint32_t outputs) {
+    return profile && profile->hwxCPUSubtype == 5 &&
+        profile->zeroMapCount == 1 && result &&
+        !result.exceptionRaised && result.loaded &&
+        result.programHandle != 0 && result.numInputs == inputs &&
+        result.numOutputs == outputs && !result.loadError;
+}
+
 static BOOL H12NativeReadCarrierMatchesProfile(
     NSData *source,
     const KRWTargetProfile *profile,
@@ -2482,12 +2498,16 @@ static void KSLideLogToContext(void *opaque, const char *message) {
         _profile->zeroMapCount == 1 && !result.exceptionRaised &&
         result.loaded && result.programHandle != 0 &&
         result.numInputs == 8 && result.numOutputs == 1 && !result.loadError;
-    if (!h12Completed &&
+    // The generic zero graph is 26 inputs on H14 and completes with a live
+    // program handle, exactly as the native 8-input H12 graph does on H12.
+    BOOL h14Completed = CompletedH14Load(_profile, result, 26, 1);
+    if (!h12Completed && !h14Completed &&
         ![self expectedFailResult:result op:@"zero64" error:error]) return NO;
     if (loadResult) *loadResult = result;
     [self emit:[NSString stringWithFormat:
         @"zero64 issued target=%@ transport=%@ elapsed_ms=%llu",
-        Hex64(address), h12Completed ? @"loaded" : @"post-store-reject",
+        Hex64(address),
+        (h12Completed || h14Completed) ? @"loaded" : @"post-store-reject",
         ElapsedMilliseconds(operationStart)]];
     return YES;
 }
@@ -2575,14 +2595,15 @@ static void KSLideLogToContext(void *opaque, const char *message) {
     BOOL h18Completed = _profile->zeroMapCount == 2 &&
         !result.exceptionRaised && result.loaded && result.programHandle != 0 &&
         result.numInputs == 7 && result.numOutputs == 1;
-    if (!h18Completed &&
+    BOOL h14Completed = CompletedH14Load(_profile, result, 7, 1);
+    if (!h18Completed && !h14Completed &&
         ![self expectedFailResult:result op:@"write64_max" error:error]) return NO;
     if (loadResult) *loadResult = result;
     if (!_suppressLogging) {
         [self emit:[NSString stringWithFormat:
             @"write64_max issued target=%@ value=%@ transport=%@ elapsed_ms=%llu",
             Hex64(address), Hex64(value),
-            h18Completed ? @"loaded" : @"post-store-reject",
+            (h18Completed || h14Completed) ? @"loaded" : @"post-store-reject",
             ElapsedMilliseconds(operationStart)]];
     }
     return YES;
@@ -3185,7 +3206,8 @@ static void KSLideLogToContext(void *opaque, const char *message) {
         _profile->zeroMapCount == 2 && result &&
         !result.exceptionRaised && result.loaded && result.programHandle != 0 &&
         result.numInputs == 16 && result.numOutputs == 2 && !result.loadError;
-    if (!result || (!h18Completed &&
+    BOOL h14Completed = CompletedH14Load(_profile, result, 16, 2);
+    if (!result || (!h18Completed && !h14Completed &&
         ![self expectedFailResult:result op:@"write64_exact" error:error])) {
         _exactScratchReady = NO;
         if (!result && error && !*error) {
@@ -3197,7 +3219,8 @@ static void KSLideLogToContext(void *opaque, const char *message) {
     [self emit:[NSString stringWithFormat:
         @"write64_exact PASS target=%@ value=%@ transport=%@ transient_target_zero=0 controls_ms=%llu carrier_ms=%llu total_ms=%llu",
         Hex64(address), Hex64(value),
-        h18Completed ? @"loaded" : @"post-store-reject", controlsMs, carrierMs,
+        (h18Completed || h14Completed) ? @"loaded" : @"post-store-reject",
+        controlsMs, carrierMs,
         ElapsedMilliseconds(exactStart)]];
     // Every direct exact invocation borrows the read graph's aux/envelope
     // links for its descriptor vector. Force the next read to republish the
