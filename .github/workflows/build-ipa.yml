@@ -87,6 +87,7 @@ jobs:
             -sdk iphoneos \
             SYMROOT="${PWD}/build-demo-arm64" \
             ARCHS=arm64 \
+            OTHER_CFLAGS='$(inherited) -march=armv8.3-a' \
             ONLY_ACTIVE_ARCH=NO \
             IPHONEOS_DEPLOYMENT_TARGET=18.0 \
             CODE_SIGN_IDENTITY="" \
