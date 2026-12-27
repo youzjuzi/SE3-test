@@ -29,7 +29,7 @@
     ],
     "ane_read_envelope_link_offset": "0x2718",
     "ane_read_post_object_link_offset": "0x2710",
-    "capabilities": "0xfef",
+    "capabilities": "0xbff",
     "exact_bind_vector_offset": "0x160",
     "host_stats_signature": "0xfffffff00a238a48",
     "host_stats_variant": "umull",

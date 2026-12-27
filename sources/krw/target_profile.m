@@ -536,8 +536,9 @@ static const KRWTargetProfile kProfiles[] = {
         // resetTraceCounter in krw.m, matching ipad16,1-24B156). The 24A446
         // kext geometry uses read planes 237/238, write planes 93/94 and the
         // 0x2710 post-object link; H14 needs the generated s5 read/zero
-        // carriers (OffsetFinder2), while write/exact remain subtype-7
-        // templates retargeted.
+        // carriers (OffsetFinder2). The exact H14 graph trips an ANE
+        // assertion, so writes use the composed zero+max route instead;
+        // write/exact remain subtype-7 templates retargeted.
         .identifier = "iphone14,6-24A446",
         .machine = "iPhone14,6",
         .build = "24A446",
@@ -550,7 +551,7 @@ static const KRWTargetProfile kProfiles[] = {
             KRWCapabilityCrossQwordIO |
             KRWCapabilityCrossPageIO |
             KRWCapabilityNeighborPreserving |
-            KRWCapabilityNoTargetZero |
+            KRWCapabilityTransientZeroWrite |
             KRWCapabilityPersistentLifecycle,
         .staticKernelBase = 0xfffffff00700c000ULL,
         .imageSize = 0x3f88000ULL,

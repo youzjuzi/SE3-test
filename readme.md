@@ -146,6 +146,8 @@ stops returning pages.
 - [Dopamine](https://github.com/opa334/Dopamine) by opa334.
 - [OffsetFinder2](https://github.com/c22dev/OffsetFinder2) by c22dev for the
   generated H14 s5 ANE carriers and target-profile geometry derivation.
+- [lara-f2](https://github.com/Ping-2o/lara-f2) by Ping-2o for the
+  profile-driven ANE compiler-clone fallback mapping.
 - [libkrw](https://github.com/Siguza/libkrw) by Siguza.
 
 ## License

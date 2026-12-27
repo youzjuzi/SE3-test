@@ -55,8 +55,10 @@ def main() -> None:
         ".writeLowPlane = 93",
         ".writeHighPlane = 94",
         '.zeroTemplate = "zero_s5_template"',
+        "KRWCapabilityTransientZeroWrite",
     ):
         assert expected in se3
+    assert "KRWCapabilityNoTargetZero" not in se3
 
     public = read(KRW / "krw.h")
     private = read(KRW / "krw_internal.h")
@@ -89,9 +91,16 @@ def main() -> None:
     assert "zero_s5_template.hwx in Resources" in project
 
     engine = read(KRW / "krw.m")
+    transport = read(KRW / "transport.m")
     readme = read(ROOT / "readme.md")
     assert "read_s5_template" in profiles
     assert "zero_s5_template" in profiles
+    assert "KRWCloneArchitectureForSubtype" in transport
+    assert 'case 5: return @"h14";' in transport
+    assert "KRWIsBadProgramImageError" in transport
+    assert "CLONE_FALLBACK" in transport
+    assert "carrier.%@.espresso.hwx" in transport
+    assert "loadClonedModelData" in transport
     assert "- (BOOL)prefersBulkProof" in engine
     assert "return UsesH12NativeReadCarrier(_profile);" in engine
     assert '#import "kaslr_slide.h"' in engine
