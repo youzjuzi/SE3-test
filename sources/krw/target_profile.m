@@ -535,10 +535,11 @@ static const KRWTargetProfile kProfiles[] = {
         // 0x3000 inside IOMobileGraphicsFamily.__DATA (activating
         // resetTraceCounter in krw.m, matching ipad16,1-24B156). The 24A446
         // kext geometry uses read planes 237/238, write planes 93/94 and the
-        // 0x2710 post-object link; H14 needs the generated s5 read/zero
-        // carriers (OffsetFinder2). The exact H14 graph trips an ANE
-        // assertion, so writes use the composed zero+max route instead;
-        // write/exact remain subtype-7 templates retargeted.
+        // 0x2710 post-object link. The native s5 read graph is rejected by the
+        // H14 loader even after the compiler-clone retry, so the generic read
+        // graph is used; zero still uses the generated s5 carrier. The exact
+        // H14 graph trips an ANE assertion, so writes use the composed
+        // zero+max route; write/exact remain subtype-7 templates retargeted.
         .identifier = "iphone14,6-24A446",
         .machine = "iPhone14,6",
         .build = "24A446",
@@ -576,10 +577,10 @@ static const KRWTargetProfile kProfiles[] = {
         .readSinkLowPlane = 237,
         .readSinkHighPlane = 238,
         .hwxCPUSubtype = 5,
-        .readTemplate = "read_s5_template",
+        .readTemplate = "read_template",
         .readTemplateSize = 65536,
         .readTemplateSHA256 =
-            "ef3ebb89ef0c1b8b6cbd6abbe72ec41566f9999e97697b9d76639006173b27c5",
+            "40105d616b233d7cc629b5ab58f213d419ae00c2840d3d5771ce337b08cb1e24",
         .writeTemplate = "write_max_template",
         .writeTemplateSize = 81920,
         .writeTemplateSHA256 =

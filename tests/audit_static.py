@@ -51,7 +51,7 @@ def main() -> None:
         ".readPostObjectLinkOffset = 0x2710",
         ".readSinkLowPlane = 237",
         ".readSinkHighPlane = 238",
-        '.readTemplate = "read_s5_template"',
+        '.readTemplate = "read_template"',
         ".writeLowPlane = 93",
         ".writeHighPlane = 94",
         '.zeroTemplate = "zero_s5_template"',
@@ -93,7 +93,6 @@ def main() -> None:
     engine = read(KRW / "krw.m")
     transport = read(KRW / "transport.m")
     readme = read(ROOT / "readme.md")
-    assert "read_s5_template" in profiles
     assert "zero_s5_template" in profiles
     assert "KRWCloneArchitectureForSubtype" in transport
     assert 'case 5: return @"h14";' in transport

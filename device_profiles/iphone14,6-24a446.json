@@ -84,8 +84,8 @@
     "source": "data/offsets.db",
     "templates": [
       {
-        "name": "read_s5_template",
-        "sha256": "ef3ebb89ef0c1b8b6cbd6abbe72ec41566f9999e97697b9d76639006173b27c5",
+        "name": "read_template",
+        "sha256": "40105d616b233d7cc629b5ab58f213d419ae00c2840d3d5771ce337b08cb1e24",
         "size": 65536
       },
       {
@@ -122,8 +122,8 @@
   "status": "candidate",
   "templates": [
     {
-      "name": "read_s5_template",
-      "sha256": "ef3ebb89ef0c1b8b6cbd6abbe72ec41566f9999e97697b9d76639006173b27c5",
+      "name": "read_template",
+      "sha256": "40105d616b233d7cc629b5ab58f213d419ae00c2840d3d5771ce337b08cb1e24",
       "size": 65536
     },
     {
