@@ -114,6 +114,19 @@ static const NSUInteger kMaxWriteValueLowOffsets[3] = {
     0x6aa8, 0x5cc8, 0x4ca0,
 };
 
+#if HOST_VM_INFO64_COUNT != 0x68
+// Cloud runners using pre-iOS 27 SDK headers (e.g. iPhoneOS 26.5 SDK) still
+// declare the 0xf8-byte vm_statistics64 struct (count 0x3e), whereas iOS 27.0+
+// (24A446 / 24B156) uses a 0x1a0-byte HOST_VM_INFO64 record (count 0x68).
+// krw.m treats vm_statistics64_data_t strictly as an opaque 0x1a0-byte buffer.
+typedef struct {
+    uint64_t opaque_words[0x1a0 / sizeof(uint64_t)];
+} krw_ios27_vm_statistics64_data_t;
+#define vm_statistics64_data_t krw_ios27_vm_statistics64_data_t
+#undef HOST_VM_INFO64_COUNT
+#define HOST_VM_INFO64_COUNT ((mach_msg_type_number_t)0x68)
+#endif
+
 _Static_assert(sizeof(vm_statistics64_data_t) == 0x1a0,
                "24B156 HOST_VM_INFO64 layout changed");
 _Static_assert(HOST_VM_INFO64_COUNT == 0x68,
